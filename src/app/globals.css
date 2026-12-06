@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0F0F10;
+  --surface: #161618;
+  --surface-light: #1D1D20;
+  --text-main: #F5F5F7;
+  --text-secondary: #E8E6DF;
+  --text-muted: #8E8D8A;
+  --copper: #C87D55;
+  --sage: #7D9D8B;
+  --sand: #D6C7B2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Handled smoothly by Lenis */
+  background-color: #0F0F10;
+  color: #F5F5F7;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0F0F10;
+  color: #F5F5F7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  overflow-x: clip;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #C87D55;
+  color: #0F0F10;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 230, 223, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 125, 85, 0.4);
+}
+
+/* Subtle Film Grain Texture Overlay for Depth (Apple / Studio Freight / Lusion) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Warm Editorial Glass Panels */
+.glass-editorial {
+  background: rgba(22, 22, 24, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 230, 223, 0.08);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-editorial-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-editorial-hover:hover {
+  background: rgba(29, 29, 32, 0.85);
+  border-color: rgba(214, 199, 178, 0.22);
+  transform: translateY(-3px);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.75), 0 0 30px -10px rgba(200, 125, 85, 0.12);
+}
+
+/* Fluid Typography */
+.hero-headline {
+  font-size: clamp(2.9rem, 5.8vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+}
+
+.section-headline {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+}
+
+.hero-title-editorial {
+  font-size: clamp(3.2rem, 8.5vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.section-title-editorial {
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+/* Luxury Chocolate & Ivory Text Gradients */
+.text-gradient-silver {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8E6DF 55%, #B8B6AF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #F5F5F7 0%, #D8936E 48%, #C87D55 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle Radial Convergence Glow */
+.bg-radial-gradient {
+  background: radial-gradient(circle at 65% 50%, rgba(200, 125, 85, 0.12) 0%, rgba(214, 199, 178, 0.05) 38%, transparent 70%);
+}
+
+/* Award-Winning Spotlight Border & Shimmer */
+@keyframes borderBeam {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-border-beam {
+  animation: borderBeam 3.2s ease-in-out infinite;
+}
+
+/* Editorial Text Gradients */
+.text-gradient-warm {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8E6DF 55%, #B8B6AF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-copper {
+  background: linear-gradient(135deg, #E5D9C7 0%, #D8936E 50%, #C87D55 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sage {
+  background: linear-gradient(135deg, #E8E6DF 0%, #97B4A4 60%, #7D9D8B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Minimal Editorial Dividers */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(232, 230, 223, 0.12) 20%, rgba(232, 230, 223, 0.12) 80%, transparent 100%);
+}
+
+/* Tactile Pill Tag */
+.editorial-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(232, 230, 223, 0.12);
+  background: rgba(22, 22, 24, 0.6);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D6C7B2;
+  backdrop-filter: blur(12px);
+}

@@ -1,0 +1,133 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3834 >>
+stream
+BT
+/F2 16 Tf
+1 0 0 1 45 755 Tm
+(KARTHIK SHERIGARA) Tj
+/F1 9 Tf
+1 0 0 1 45 739 Tm
+(Navi Mumbai, Maharashtra | +91 9326229733 | sherigarakarthik17@gmail.com) Tj
+/F1 9 Tf
+1 0 0 1 45 727 Tm
+(LinkedIn: linkedin.com/in/karthik-sherigara-406449453 | GitHub: github.com/KSS-1227) Tj
+/F2 10.5 Tf
+1 0 0 1 45 705 Tm
+(PROFESSIONAL SUMMARY) Tj
+/F1 9 Tf
+1 0 0 1 45 691 Tm
+(Computer Engineering student with hands-on project experience building and deploying Python and TypeScript) Tj
+/F1 9 Tf
+1 0 0 1 45 680 Tm
+(applications, AI agents, and backend systems. Experienced in shipping working projects, using AI coding tools) Tj
+/F1 9 Tf
+1 0 0 1 45 669 Tm
+(daily, and debugging deployment, API, and retrieval failures. Interested in building secure, reliable agentic) Tj
+/F1 9 Tf
+1 0 0 1 45 658 Tm
+(systems across financial applications, authentication, cloud infrastructure, and platform integrations.) Tj
+/F2 10.5 Tf
+1 0 0 1 45 638 Tm
+(EDUCATION) Tj
+/F1 9 Tf
+1 0 0 1 45 624 Tm
+(B.Tech in Computer Engineering | Pillai HOC College of Engineering and Technology, University of Mumbai | May 2027) Tj
+/F2 10.5 Tf
+1 0 0 1 45 604 Tm
+(TECHNICAL SKILLS) Tj
+/F1 9 Tf
+1 0 0 1 45 590 Tm
+(Languages: Python, TypeScript, JavaScript, SQL, HTML, CSS, Java \\(DSA practice; 100+ LeetCode problems\\)) Tj
+/F1 9 Tf
+1 0 0 1 45 578 Tm
+(Backend: FastAPI, Node.js, REST APIs, JWT Authentication) Tj
+/F1 9 Tf
+1 0 0 1 45 566 Tm
+(Databases: PostgreSQL, MySQL, DynamoDB, Supabase, pgvector) Tj
+/F1 9 Tf
+1 0 0 1 45 554 Tm
+(Cloud & DevOps: AWS \\(S3, DynamoDB, EC2\\), Docker, GitHub Actions \\(CI/CD\\), Render, Git, GitHub) Tj
+/F1 9 Tf
+1 0 0 1 45 542 Tm
+(AI & Agent Systems: OpenAI API, Gemini API, LangChain, RAG, Multi-Agent Pipelines, MCP Server, Prompt Engineering) Tj
+/F1 9 Tf
+1 0 0 1 45 530 Tm
+(Testing & AI Dev Tools: pytest, TypeScript Test Suites, Claude, Codex, GitHub Copilot, Kiro, Antigravity) Tj
+/F2 10.5 Tf
+1 0 0 1 45 508 Tm
+(PROJECTS) Tj
+/F2 9.5 Tf
+1 0 0 1 45 493 Tm
+(Agent Safety MCP | In Progress | TypeScript, Node.js, PostgreSQL, pgvector, Supabase) Tj
+/F1 8.8 Tf
+1 0 0 1 45 481 Tm
+(- Built a TypeScript MCP server exposing 27 tools for AI agents with an exactly-once PostgreSQL action protocol.) Tj
+/F1 8.8 Tf
+1 0 0 1 45 470 Tm
+(- Designed a database with 13 tables and 18 SQL migrations enforcing idempotency keys and CHECK constraints.) Tj
+/F1 8.8 Tf
+1 0 0 1 45 459 Tm
+(- Implemented Supabase JWT auth, per-tool authorization, conflict detection, and 588 passing offline tests.) Tj
+/F2 9.5 Tf
+1 0 0 1 45 441 Tm
+(TradeMind - AI Co-Pilot for Indian Retail Investors | Python, FastAPI, React, Supabase, Twilio) Tj
+/F1 8.8 Tf
+1 0 0 1 45 429 Tm
+(- Developed React + FastAPI app with Supabase auth and a three-agent pipeline \\(Research, Signal, Explainer\\).) Tj
+/F1 8.8 Tf
+1 0 0 1 45 418 Tm
+(- Trained Random Forest, XGBoost, and LSTM models with FinBERT sentiment; backtested on 5 years of NSE data.) Tj
+/F1 8.8 Tf
+1 0 0 1 45 407 Tm
+(- Built natural-language stock screener, Portfolio Doctor, Twilio WhatsApp alerts; Top 14 at StoxraHack 2026.) Tj
+/F2 9.5 Tf
+1 0 0 1 45 389 Tm
+(LLM Research Assistant | Deployed | Python, FastAPI, LangChain, Supabase, Docker) Tj
+/F1 8.8 Tf
+1 0 0 1 45 377 Tm
+(- Built document-grounded research assistant using hybrid BM25 + FAISS retrieval with citation verification.) Tj
+/F1 8.8 Tf
+1 0 0 1 45 366 Tm
+(- Implemented 3-tier query routing, Supabase JWT + RLS, pytest CI/CD in GitHub Actions, and Docker deployment.) Tj
+/F2 9.5 Tf
+1 0 0 1 45 348 Tm
+(Multimodal GraphRAG Platform | In Progress | Python, FastAPI, AWS, Bedrock, Gemini) Tj
+/F1 8.8 Tf
+1 0 0 1 45 336 Tm
+(- Developing multimodal ingestion for PDF, DOCX, XLSX, and images with Gemini & AWS Bedrock knowledge graph.) Tj
+/F1 8.8 Tf
+1 0 0 1 45 325 Tm
+(- Integrated AWS S3, DynamoDB, OpenSearch, and Supabase auth with chunked extraction and subgraph merging.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004136 00000 n 
+0000004206 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4281
+%%EOF
