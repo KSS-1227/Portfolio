@@ -1,70 +1,59 @@
-# Karthik Sherigara — AI Engineer Portfolio v2.0
+# Karthik Sherigara — Portfolio
 
-A cinematic, immersive storytelling portfolio website engineered for **Karthik Sherigara** (Computer Engineering Student, AI Engineer, Full Stack Developer, Builder).
+A cinematic, interactive developer & applied AI portfolio built for **Karthik Sherigara** (`B.Tech Computer Engineering`, University of Mumbai, Class of 2027).
 
-The core theme: **Human → Data → Intelligence → Builder → Future**.
-
----
-
-## 🌟 Key Upgrades in v2.0
-
-### 1. Cinematic 5-Phase Preloader Boot Sequence
-- **Phase 1: AI System Boot**: Terminal-style messages typing character-by-character with procedural audio blips and cursor blink:
-  - `INITIALIZING SYSTEM...`
-  - `LOADING AI CORE...`
-  - `ESTABLISHING NEURAL NETWORK...`
-  - `SCANNING KNOWLEDGE GRAPH...`
-  - `IDENTITY DETECTED...`
-  - `SYSTEM ONLINE.`
-- **Phase 2: Name Formation**: Thousands of glowing particles in electric cyan, deep blue, and violet stream across the dark void and organize themselves physically into `KARTHIK` `SHERIGARA`.
-- **Phase 3: Identity Morph**: The typography dissolves, and the exact same particles stream dynamically into the coordinates of the portrait.
-- **Phase 4: Portrait Generation**: The portrait emerges through particle reconstruction with blue rim lighting, digital atmosphere, and soft neural glow.
-- **Phase 5: Hero Activation**: Portrait fully assembled, the hero section enters (`KARTHIK SHERIGARA`, `AI ENGINEER`, `FULL STACK DEVELOPER`, `BUILDER`), and the preloader seamlessly dissolves into the interactive site.
-- **Skip Control**: Instant bypass available at any time (`SKIP SEQUENCE [ESC / CLICK]`).
-
-### 2. Signature Three.js GPU Particle Face System (25,000+ Particles)
-- Sampled directly from the high-res portrait into 25,000+ points on GPU BufferGeometry.
-- Custom vertex and fragment shaders with additive blending and soft particle glow.
-- **Scroll Dissolution (0% → 100%)**:
-  - **SCROLL 0%**: Portrait fully visible and assembled.
-  - **SCROLL 20%**: Edge particles (hair, jawline, shoulders) begin detaching into space.
-  - **SCROLL 40%**: Particles separate further; identity turns into data streams.
-  - **SCROLL 60%**: Only a partial silhouette remains amidst a glowing particle cloud.
-  - **SCROLL 80%**: Portrait completely dissolves; all particles join the global neural system.
-  - **SCROLL 100%**: Convergence complete — *"The person has become the system."* The "Who I Am" section appears out of the particle field.
-- **Mandatory Reverse Scroll**: Scrolling upward reverses the mathematical interpolation, gathering particles back into their exact face coordinates to reconstruct the portrait with zero jitter!
-- **Mouse Parallax**: Micro cursor movements tilt and float the particle cloud in 3D perspective.
-
-### 3. Pinned Scroll Storytelling
-- **Who I Am**: Pinned section where 4 statements swap sequentially on scroll (`Computer Engineering Student` → `AI Systems Builder` → `Full Stack Developer` → `Problem Solver`).
-- **Interactive Skill Network**: Central node `KARTHIK` radiating synaptic SVG laser paths to 11 orbiting skill nodes with hover telemetry.
-- **Horizontal Project Storytelling**: Vertical scroll converted into horizontal movement across full-screen takeovers for **TradeMind**, **GraphRAG**, and **AI Research Assistant**.
-- **Pinned Timeline**: Chronological laser path stepping through 2025 → 2026 → 2027.
-- **Proven Metrics**: Dynamic GSAP counters animating upward (15+ Projects, 3+ Major AI Systems, 50+ AI Experiments, 2027 Grad Year).
-- **Future Horizon**: Mathematical 3D rotating AI particle sphere that responds to scroll velocity and mouse displacement.
-- **Massive Contact Typography**: *"LET'S BUILD SOMETHING INTERESTING."* with interactive terminal dispatch console.
+Designed around a restrained luxury palette (**Obsidian `#0F0F10`**, **Chocolate Copper `#C87D55`**, **Warm Sand `#D6C7B2`**, and **Ivory White `#E8E6DF`**) with GPU-accelerated Three.js particle systems, scroll-driven storytelling, and tactile micro-interactions.
 
 ---
 
-## 🛠 Tech Stack
+## Key Features
 
-- **Framework**: Next.js 14 (App Router, Static Generation)
-- **3D Graphics & Particle Shaders**: Three.js (BufferGeometry, ShaderMaterial, Additive Blending)
-- **Motion & Scroll Engine**: GSAP, ScrollTrigger, Lenis Smooth Scroll
+- **3D Particle Morph Hero (`CinematicHero` + `ParticleFaceCanvas`)**:
+  - Particles emerge scattered across the viewport, swirl into facial coordinates, and crystallize into the hero portrait beneath a warm copper scan beam.
+  - Cursor-reactive architectural dot-grid spotlight, magnetic CTA buttons, interactive role pills (`AI Engineer`, `Full Stack Developer`, `Product Builder`), and scroll-driven particle dissolution.
+- **Interactive Identity & Topology (`WhoIAmPinned`)**:
+  - Scroll-synced and clickable 4-chapter narrative (`Foundation` → `Applied AI` → `Full Stack` → `Execution`) with a 3D tilt spotlight card and a live `<canvas>` node-constellation visualizer that reacts to hover and click pulses.
+- **Featured Systems & Use-Case Animations**:
+  - **TradeMind** ([`KSS-1227/TradeMind`](https://github.com/KSS-1227/TradeMind)) — Trading & market intelligence workspace with live animated equity signal waveforms (`NVDA`, `AAPL`, `SPY`), technical + sentiment fusion, and ATR risk metrics.
+  - **Multi-Modal GraphRAG Chatbot** ([`KSS-1227/awshackathon`](https://github.com/KSS-1227/awshackathon)) — AWS Hackathon multi-modal knowledge graph retrieval pipeline with animated graph traversal and hybrid scoring.
+  - **Model Context Protocol (`MCPShowcase`)** — Interactive 5-pillar specification (`Tools`, `Agents`, `Workflows`, `Resources`, `Connections`) with a live bidirectional `HOST ↔ JSON-RPC 2.0 ↔ SANDBOX` packet animation.
+- **3D Skills Galaxy (`SkillsGalaxyCanvas`)**:
+  - Interactive Three.js Fibonacci-sphere skill constellation with drag inertia, raycast hover detection, and off-screen `IntersectionObserver` pausing.
+- **Sticky Horizontal Experience Timeline (`EditorialTimeline`)**:
+  - GPU-composited sticky horizontal scroll timeline (`2024 → 2026+`) powered by GSAP `ScrollTrigger` and Lenis smooth scroll.
+- **Contact & Interactive Resume (`EditorialContact`)**:
+  - One-click Gmail copy (`sherigarakarthik17@gmail.com`), direct links to [GitHub (`KSS-1227`)](https://github.com/KSS-1227) and [LinkedIn](https://www.linkedin.com/in/karthik-sherigara-406449453), plus an interactive Resume Preview modal and downloadable `public/resume.pdf`.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router, Static Prerendering)
 - **Language & Styling**: TypeScript, Tailwind CSS
-- **Audio Synthesizer**: Procedural Web Audio API (zero external assets needed)
+- **3D & Shaders**: Three.js (`BufferGeometry`, custom GLSL vertex/fragment `ShaderMaterial`)
+- **Motion & Scroll**: GSAP (`ScrollTrigger`) + Lenis Smooth Scroll
+- **Icons & Audio**: Lucide React, procedural Web Audio API sound effects
 
 ---
 
-## 🚀 Running the Project
+## Local Development & Deployment
 
 ```bash
+# Install dependencies
+npm install
+
 # Run development server
 npm run dev
 
-# Or run the verified production server
+# Typecheck
+npx tsc --noEmit
+
+# Build for production (Vercel-ready)
 npm run build
 npm run start
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Deploy on Vercel
+Import [`KSS-1227/Portfolio`](https://github.com/KSS-1227/Portfolio) in Vercel with the default **Next.js** preset (`next build`). No environment variables are required.
