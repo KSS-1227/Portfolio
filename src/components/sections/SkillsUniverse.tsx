@@ -26,7 +26,7 @@ export default function SkillsUniverse() {
           </h2>
 
           <p className="mt-3 max-w-xl text-base sm:text-lg text-[#8E8D8A] font-light leading-relaxed">
-            Core mathematical modeling, production backend infrastructure, and high-performance interface design.
+            Languages, backend APIs, databases, cloud infrastructure, AI agent systems, and testing tools.
           </p>
         </div>
 
