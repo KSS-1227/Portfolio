@@ -9,10 +9,6 @@ import Image from "next/image";
 import {
   ArrowDown,
   ChevronRight,
-  TrendingUp,
-  BookOpen,
-  Layers,
-  ArrowUpRight,
 } from "lucide-react";
 
 const ParticleFaceCanvas = dynamic(
@@ -47,33 +43,6 @@ const ROLE_PILLARS = [
     label: "Product Builder",
     color: "#E8E6DF",
     detail: "Turning complex technical ideas into clean, reliable software products.",
-  },
-];
-
-const QUICK_SYSTEMS = [
-  {
-    index: "01",
-    name: "TradeMind",
-    tag: "Market Intelligence",
-    target: "#trademind",
-    icon: TrendingUp,
-    accent: "#C87D55",
-  },
-  {
-    index: "02",
-    name: "GraphRAG Bot",
-    tag: "Multi-Modal AWS",
-    target: "#graphrag",
-    icon: BookOpen,
-    accent: "#D6C7B2",
-  },
-  {
-    index: "03",
-    name: "MCP Core",
-    tag: "Tool Protocols",
-    target: "#mcp",
-    icon: Layers,
-    accent: "#7D9D8B",
   },
 ];
 
@@ -218,8 +187,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
       ScrollTrigger.create({
         trigger: heroRef.current,
         start: "top top",
-        endTrigger: "#who-i-am",
-        end: "top top",
+        end: "bottom 15%",
         scrub: 0.5,
         onUpdate: (self) => {
           setScrollProgress(self.progress);
@@ -303,6 +271,9 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
     >
       {/* Subtle Ambient Background */}
       <NeuralBackground />
+      <svg className="orbits" viewBox="-500 -500 1000 1000" aria-hidden="true">
+        {Array.from({length:32},(_,i)=><ellipse key={i} rx={290+i*5} ry={220+i*4} transform={`rotate(${i*4})`}/>)}
+      </svg>
 
       {/* Cursor-Reactive Warm Architectural Grid & Radial Spotlight */}
       <div
@@ -331,7 +302,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
 
       {/* SKIP BUTTON */}
       {!isIntroComplete && (
-        <div className="fixed top-6 right-6 z-50">
+        <div className="absolute top-24 right-6 z-50">
           <button
             onClick={handleSkipIntro}
             className="flex items-center gap-2 rounded-full border border-[#E8E6DF]/15 bg-[#161618]/80 px-4 py-1.5 font-mono text-xs text-[#8E8D8A] transition-all hover:border-[#C87D55] hover:text-[#E8E6DF] backdrop-blur-md"
@@ -345,7 +316,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
 
       {/* TOP EDITORIAL BAR */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E6DF]/10 pb-4 font-mono text-[11px] text-[#8E8D8A] z-40 relative transition-opacity duration-700 ${
+        className={`hero-meta flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E6DF]/10 pb-4 font-mono text-[11px] text-[#8E8D8A] z-40 relative transition-opacity duration-700 ${
           morphProgress > 0.4 ? "opacity-100" : "opacity-30"
         }`}
       >
@@ -370,7 +341,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
       {/* MAIN HERO CONTENT */}
       <div
         ref={textContainerRef}
-        className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-6 z-20 relative"
+        className="opening my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-6 z-20 relative"
       >
         {/* Left Typography Column */}
         <div
@@ -436,8 +407,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
           </div>
 
           <p className="max-w-xl text-base sm:text-lg font-light leading-relaxed text-[#8E8D8A]">
-            Crafting clean software architecture, applied AI workflows, and tactile web
-            products built with precision and restraint.
+            Computer engineering student in India. I build AI systems and full-stack applications.
           </p>
 
           {/* Magnetic CTA Buttons */}
@@ -472,39 +442,6 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
             </button>
           </div>
 
-          {/* Interactive Flagship Quick-Jump Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 max-w-2xl">
-            {QUICK_SYSTEMS.map((sys) => {
-              const Icon = sys.icon;
-              return (
-                <button
-                  key={sys.name}
-                  type="button"
-                  onClick={() => scrollToSection(sys.target)}
-                  onMouseEnter={() => sound.playHover()}
-                  className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-[#E8E6DF]/10 bg-[#161618]/75 px-4 py-3 text-left backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C87D55]/50 hover:bg-[#1D1D20]"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E8E6DF]/10 bg-[#0F0F10]"
-                      style={{ color: sys.accent }}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <div className="font-mono text-[10px] text-[#8E8D8A]">
-                        {sys.index} // {sys.tag}
-                      </div>
-                      <div className="text-sm font-semibold text-[#F5F5F7] group-hover:text-[#D8936E] transition-colors">
-                        {sys.name}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#8E8D8A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C87D55]" />
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Right Dominant Hero Portrait Container */}
@@ -591,7 +528,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
 
       {/* BOTTOM EDITORIAL SPEC BAR */}
       <div
-        className={`grid grid-cols-2 gap-4 border-t border-[#E8E6DF]/10 pt-5 sm:grid-cols-4 font-mono text-xs z-40 relative transition-opacity duration-1000 ${
+        className={`hero-spec grid grid-cols-2 gap-4 border-t border-[#E8E6DF]/10 pt-5 sm:grid-cols-4 font-mono text-xs z-40 relative transition-opacity duration-1000 ${
           morphProgress > 0.5 ? "opacity-100" : "opacity-40"
         }`}
       >

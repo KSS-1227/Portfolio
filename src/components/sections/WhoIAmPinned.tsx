@@ -304,22 +304,29 @@ export default function WhoIAmPinned() {
         }
       );
 
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top top",
-        end: "+=2200",
-        pin: true,
-        scrub: 0.4,
-        anticipatePin: 1,
-        fastScrollEnd: true,
-        onUpdate: (self) => {
-          const idx = Math.min(
-            STATEMENTS.length - 1,
-            Math.floor(self.progress * STATEMENTS.length)
-          );
-          setManualOverride(null);
-          setActiveStatementIndex(idx);
-        },
+      const media = gsap.matchMedia();
+      media.add({
+        all: "all",
+        desktop: "(min-width:1024px) and (min-height:720px) and (prefers-reduced-motion:no-preference)"
+      }, context => {
+        const pin = !!context.conditions?.desktop;
+        ScrollTrigger.create({
+          trigger: containerRef.current,
+          start: pin ? "top top" : "top 55%",
+          end: pin ? "+=150%" : "bottom 55%",
+          pin,
+          scrub: 0.4,
+          anticipatePin: 1,
+          fastScrollEnd: true,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              STATEMENTS.length - 1,
+              Math.floor(self.progress * STATEMENTS.length)
+            );
+            setManualOverride(null);
+            setActiveStatementIndex(idx);
+          },
+        });
       });
     }, containerRef);
 

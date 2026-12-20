@@ -86,6 +86,7 @@ export default function ParticleFaceCanvas({
     img.src = "/karthik.png";
     img.crossOrigin = "anonymous";
 
+    let alignPortrait: (() => void) | undefined;
     img.onload = () => {
       // Visible 3D world frustum dimensions at z = 0
       const visibleWorldHeight = 2.0 * Math.tan((45 * Math.PI) / 360) * 260; // ~215.4
@@ -470,6 +471,22 @@ export default function ParticleFaceCanvas({
       materialRef.current = material;
 
       const points = new THREE.Points(geometry, material);
+      // The sampled coordinates include the initial portrait offset. Rebase
+      // the mesh when the layout changes without resampling the photograph.
+      alignPortrait = () => {
+        if (!targetEl || !targetWorldHeight) return;
+        const frame = container.getBoundingClientRect();
+        const face = targetEl.getBoundingClientRect();
+        if (!frame.height || !face.height) return;
+        const units = visibleWorldHeight / frame.height;
+        const scale = face.height * units / targetWorldHeight;
+        points.scale.setScalar(scale);
+        points.position.set(
+          (face.left + face.width / 2 - frame.left - frame.width / 2) * units - worldCenterX * scale,
+          (frame.top + frame.height / 2 - face.top - face.height / 2) * units - worldCenterY * scale,
+          0
+        );
+      };
       scene.add(points);
       meshRef.current = points;
       setIsLoaded(true);
@@ -495,9 +512,13 @@ export default function ParticleFaceCanvas({
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
+      alignPortrait?.();
     };
 
-    window.addEventListener("resize", handleResize);
+    const layoutObserver = new ResizeObserver(handleResize);
+    layoutObserver.observe(container);
+    const portrait = document.getElementById("hero-portrait-target");
+    if (portrait) layoutObserver.observe(portrait);
 
     // 9. Animation loop (pauses when hero is off-screen to prevent scroll lag)
     let isVisible = true;
@@ -543,7 +564,8 @@ export default function ParticleFaceCanvas({
       cancelAnimationFrame(animationId);
       observer.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", handleResize);
+      layoutObserver.disconnect();
+      img.onload = null;
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }

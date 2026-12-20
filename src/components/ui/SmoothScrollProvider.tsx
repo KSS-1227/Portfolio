@@ -14,10 +14,12 @@ export default function SmoothScrollProvider({
     let tickerCallback: ((time: number) => void) | null = null;
     let gsapInstance: any = null;
 
+    let disposed = false;
     Promise.all([
       import("gsap"),
       import("gsap/ScrollTrigger")
     ]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (disposed) return;
       gsap.registerPlugin(ScrollTrigger);
       gsapInstance = gsap;
 
@@ -26,7 +28,8 @@ export default function SmoothScrollProvider({
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: "vertical",
         gestureOrientation: "vertical",
-        smoothWheel: true,
+        smoothWheel: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+        anchors: true,
         wheelMultiplier: 1.0,
         touchMultiplier: 1.5,
       });
@@ -44,6 +47,7 @@ export default function SmoothScrollProvider({
     });
 
     return () => {
+      disposed = true;
       if (gsapInstance && tickerCallback) {
         gsapInstance.ticker.remove(tickerCallback);
       }

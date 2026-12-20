@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { sound } from "@/lib/sound";
-import { Volume2, VolumeX, Terminal } from "lucide-react";
+import { Volume2, VolumeX, Menu, X } from "lucide-react";
 
-interface NavbarProps {
-  onOpenCommand: () => void;
-}
-
-export default function Navbar({ onOpenCommand }: NavbarProps) {
+export default function Navbar() {
+  const [open,setOpen] = useState(false);
+  useEffect(() => {
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown",close);
+    return () => window.removeEventListener("keydown",close);
+  }, []);
   const [audioEnabled, setAudioEnabled] = useState<boolean>(true);
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [timeUTC, setTimeUTC] = useState<string>("");
@@ -40,6 +42,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
   };
 
   const navLinks = [
+    { label: "About", href: "#who-i-am" },
     { label: "TradeMind", href: "#trademind" },
     { label: "GraphRAG", href: "#graphrag" },
     { label: "MCP", href: "#mcp" },
@@ -70,7 +73,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
         </a>
 
         {/* Center Nav Anchors */}
-        <div className="hidden md:flex items-center gap-1 font-mono text-[11px]">
+        <div className="hidden lg:flex items-center gap-1 font-mono text-[11px]">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -92,18 +95,17 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             <span>{timeUTC || "SYS.SYNC"}</span>
           </div>
 
-          {/* Cmd+K trigger */}
+          {/* Chapter menu */}
           <button
             onClick={() => {
               sound.playPulse();
-              onOpenCommand();
+              setOpen(!open);
             }}
             className="flex items-center gap-1.5 rounded-full border border-[#E8E6DF]/10 bg-[#1D1D20]/80 px-3 py-1 font-mono text-[11px] text-[#E8E6DF] transition-all hover:border-[#C87D55]/50 hover:text-[#C87D55]"
-            title="Open Command Console (Cmd+K)"
+            aria-label="Menu" aria-expanded={open}
             data-cursor="CMD"
           >
-            <Terminal className="h-3 w-3 text-[#C87D55]" />
-            <span className="hidden sm:inline">⌘K</span>
+            {open ? <X size={18}/> : <Menu size={18}/>}
           </button>
 
           {/* Sound Synthesizer Toggle */}
@@ -125,6 +127,9 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
           </button>
         </div>
       </nav>
+      {open && <div className="chapter-menu" onClick={()=>setOpen(false)}>
+        <div>{navLinks.map((link,i)=><a key={link.href} href={link.href}><small>0{i+1}</small>{link.label} ↗</a>)}</div>
+      </div>}
     </header>
   );
 }
