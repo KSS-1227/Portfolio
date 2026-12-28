@@ -38,23 +38,6 @@ export default function Home() {
         {/* 2. Interactive Pinned Narrative with Live Particle Dissolution Telemetry */}
         <WhoIAmPinned />
 
-        <div className="work-index">
-          <div className="motion-stage">
-            <div className="track">
-              {["TradeMind", "GraphRAG", "MCP"].map((name,i) => (
-                <a key={name} href={"#"+name.toLowerCase()}>
-                  <small>0{i+1} / {["Market intelligence","Document search","Agent tools"][i]}</small>
-                  <strong>{name} ↗</strong>
-                  <svg viewBox="-160 -160 320 320" aria-hidden="true">
-                    {Array.from({length:48},(_,j)=>
-                      <ellipse key={j} cx={34+i*12} rx={104-i*17} ry={36+i*11}
-                        transform={`rotate(${j*7.5}) rotate(${j*(i+1)*3.75} 44 0)`}/>)}
-                  </svg>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
         {/* 3. TradeMind Flagship Showcase (Tactile 3D Console & Live Telemetry) */}
         <TradeMindShowcase />
 
