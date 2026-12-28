@@ -1,4 +1,5 @@
 "use client";
+import { media } from "@/lib/media";
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -122,9 +123,10 @@ function InteractiveTopologyCanvas({
       };
     });
 
+    const reduced = matchMedia(media.reduced);
     let t = 0;
     const draw = () => {
-      animId = requestAnimationFrame(draw);
+      if (!reduced.matches) animId = requestAnimationFrame(draw);
       t += 0.018;
 
       const w = canvas.clientWidth || 320;
@@ -211,10 +213,16 @@ function InteractiveTopologyCanvas({
       ctx.globalAlpha = 1;
     };
 
+    const sync = () => {
+      cancelAnimationFrame(animId);
+      draw();
+    };
+    reduced.addEventListener("change",sync);
     draw();
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(animId);
+      reduced.removeEventListener("change",sync);
       window.removeEventListener("resize", resize);
     };
   }, []);
@@ -222,6 +230,13 @@ function InteractiveTopologyCanvas({
   return (
     <canvas
       ref={canvasRef}
+      onPointerDown={event => {
+        if (event.pointerType !== "touch") return;
+        event.preventDefault();
+        mouseRef.current.active = false;
+        const rect = event.currentTarget.getBoundingClientRect();
+        pulseRef.current = {x:event.clientX-rect.left,y:event.clientY-rect.top,radius:4,alpha:0.9};
+      }}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         mouseRef.current = {
@@ -268,7 +283,8 @@ export default function WhoIAmPinned() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.matchMedia();
+    ctx.add(media.desktop, () => {
       gsap.fromTo(
         titleRef.current,
         { x: -80, opacity: 0 },
@@ -304,10 +320,10 @@ export default function WhoIAmPinned() {
         }
       );
 
-      const media = gsap.matchMedia();
-      media.add({
+      const desktop = gsap.matchMedia();
+      desktop.add({
         all: "all",
-        desktop: "(min-width:1024px) and (min-height:720px) and (prefers-reduced-motion:no-preference)"
+        desktop: "(min-height:720px) and (prefers-reduced-motion:no-preference)"
       }, context => {
         const pin = !!context.conditions?.desktop;
         ScrollTrigger.create({
@@ -396,12 +412,12 @@ export default function WhoIAmPinned() {
           </div>
 
           {/* Interactive Clickable Stage Selector Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="chapter-strip flex flex-wrap items-center gap-2">
             {STATEMENTS.map((stmt, idx) => {
               const isSelected = currentIdx === idx;
               return (
                 <button
-                  key={stmt.index}
+                  key={stmt.index} aria-pressed={isSelected}
                   type="button"
                   onClick={() => handleSelectStage(idx)}
                   onMouseEnter={() => sound.playHover()}
@@ -507,7 +523,7 @@ export default function WhoIAmPinned() {
                     <span
                       key={tag}
                       onMouseEnter={() => sound.playHover()}
-                      className="cursor-default rounded-full border border-[#E8E6DF]/10 bg-[#1D1D20] px-3.5 py-1 font-mono text-[11px] text-[#D6C7B2] transition-all duration-200 hover:border-[#C87D55]/50 hover:text-[#F5F5F7]"
+                      className="capability cursor-default rounded-full border border-[#E8E6DF]/10 bg-[#1D1D20] px-3.5 py-1 font-mono text-[11px] text-[#D6C7B2] transition-all duration-200 hover:border-[#C87D55]/50 hover:text-[#F5F5F7]"
                     >
                       {tag}
                     </span>
@@ -571,7 +587,7 @@ export default function WhoIAmPinned() {
                   stageIndex={currentIdx}
                 />
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#8E8D8A]">
-                  <span>HOVER TO ATTRACT NODES</span>
+                  <span className="hover-hint">HOVER TO ATTRACT NODES</span>
                   <span>CLICK TO PULSE</span>
                 </div>
               </div>

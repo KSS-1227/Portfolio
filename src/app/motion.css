@@ -40,31 +40,31 @@ main .section-title-editorial,main .hero-title-editorial {font:900 clamp(42px,7.
 main .section-title-editorial span,main .hero-title-editorial span {color:var(--ember)}
 #graphrag,#experience {background:linear-gradient(130deg,#392219,transparent 60%)}
 #contact {background:radial-gradient(ellipse at bottom,#59280f,transparent 68%)}
-@media(max-width:1023px){
+@media(width < 1024px){
   #hero {padding:84px 5vw 44px}
   .opening {padding:0;justify-items:center;text-align:center}
   .opening>div:last-child {grid-row:1;width:100%}
   #hero-portrait-target {max-width:min(68vw,34svh)}
   .opening>div:first-child {width:100%;z-index:2;margin-top:-4svh}
-  .opening h1 {font-size:18vw}
-  .opening h1 span+span {font-size:15.6vw}
+  .opening h1 {font-size:clamp(40px,17.8vw,112px)}
+  .opening h1 span+span {font-size:clamp(36px,15.2vw,98px)}
   .opening>div:first-child>*+* {margin-top:16px}
   .opening .flex-wrap {justify-content:center;gap:6px}
   .opening button {padding:10px;font-size:11px}
   .opening p {margin-inline:auto;font-size:14px}
-  .orbits {width:145vw;max-width:none;top:31%;right:-22vw}
+  .orbits {width:100%;top:31%;right:0}
   main header nav {padding:6px 12px!important}
   main header nav>a {font-size:10px!important;letter-spacing:0!important}
   .track {flex-direction:column;width:90vw}
   .track a {padding:6vw}
-  .track strong {font-size:10vw}
+  .track strong {font-size:clamp(28px,9vw,76px)}
   .track svg {width:60%}
-  .motion-stage p {font-size:11vw}
+  .motion-stage p {font-size:clamp(28px,10vw,72px)}
   main section:not(#hero) {padding-inline:5vw}
   main section .grid>* {min-width:0}
 }
 @supports (animation-timeline:view()) {
- @media(prefers-reduced-motion:no-preference){
+ @media(min-width:1024px) and (prefers-reduced-motion:no-preference){
   .manifesto,.work-index {height:200svh;view-timeline:--chapter}
   .motion-stage {position:sticky;top:0;height:100svh}
   .reel,.monogram {display:block;position:absolute;white-space:nowrap}
@@ -91,15 +91,7 @@ main .section-title-editorial span,main .hero-title-editorial span {color:var(--
 @keyframes statement {0%,55%{clip-path:inset(100% 0 0);transform:translateY(18%)}90%,100%{clip-path:inset(0);transform:none}}
 @keyframes turn {to{rotate:95deg}}
 @keyframes rise {from{clip-path:inset(0 0 100%);translate:0 25%}to{clip-path:inset(0);translate:0 0}}
-@media(max-width:1023px) and (prefers-reduced-motion:no-preference){
- @supports(animation-timeline:view()){
-  .track a {width:84vw;height:64svh;padding:5vw}
-  .track strong {font-size:12vw}
-  .reel {font-size:20vw}
-  .reel div+div {font-size:21vw}
- }
-}
-@media(max-width:1023px){
+@media(width < 1024px){
   .opening>div:first-child {display:flex;flex-direction:column;align-items:center}
   .opening>div:first-child>p {order:5}
   .opening>div:first-child>div:last-child {margin-top:8px}
@@ -121,4 +113,64 @@ main .section-title-editorial span,main .hero-title-editorial span {color:var(--
   #trademind .flex.justify-between {flex-wrap:wrap;row-gap:10px}
   .opening button:not([data-cursor]) {padding-inline:4px;min-height:40px}
   .opening button:not([data-cursor]) span:first-child {display:none}
+}
+@media (width < 1024px) {
+  body.min-h-screen, body .min-h-screen {min-height:100svh}
+  main header {padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))!important}
+  main header nav a, main header nav button {min-width:44px;min-height:44px}
+  main header nav>a {font-size:11px!important}
+  .chapter-menu {height:calc(100dvh - 90px);padding-bottom:env(safe-area-inset-bottom)}
+  .motion-stage {min-height:auto;padding-block:48px}
+  .manifesto .monogram {display:grid;grid-row:1;place-items:center;width:72px;aspect-ratio:1;border-radius:50%;background:#141414;color:var(--ember);font:italic 900 36px Arial;letter-spacing:-.12em;padding-right:6px}
+  .manifesto .reel {display:block;grid-row:3;width:100%;text-align:center;text-transform:uppercase;font:bold clamp(10px,1.9vw,18px)/1.6 Arial;letter-spacing:-.045em}
+  .manifesto .reel div+div {font-family:Georgia,serif;font-style:italic;color:#be4012}
+  .motion-stage p {grid-row:2}
+  #hero .opening p.font-mono {min-height:4.5em}
+  #hero .opening>div:first-child>div:last-child {margin-top:8px}
+  #hero .opening button {overflow-wrap:normal}
+  #hero .opening h1 {white-space:nowrap}
+  .track {gap:24px}
+  #hero {padding-top:calc(88px + env(safe-area-inset-top))}
+  #hero button,#who-i-am button,#who-i-am .capability {min-width:44px;min-height:44px}
+  #hero .opening p,#who-i-am p {font-size:16px}
+  :is(#hero,header,#who-i-am) :is(.font-mono,[class*="text-[10px]"],[class*="text-[9px]"]) {font-size:max(11px, .75rem)}
+  #who-i-am .chapter-strip {flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory}
+  .chapter-strip button {flex:none;scroll-snap-align:start;height:44px}
+  .chapter-strip [aria-pressed=true] {border-color:var(--ember);color:var(--ember)}
+  #who-i-am .capability {display:inline-flex;align-items:center}
+  #who-i-am canvas {height:auto;aspect-ratio:16/10}
+  #who-i-am .glass-editorial {padding:16px}
+  #who-i-am button[aria-label] {flex:none;padding:19px 0;background-clip:content-box}
+  #who-i-am .flex:has(>button[aria-label]) {flex-wrap:wrap}
+  #who-i-am .flex:has(>button[aria-label]) span {margin:0}
+  #who-i-am .blur-2xl {inset:0}
+}
+@media (pointer:coarse),(hover:none) {
+  .hover-hint {display:none}
+}
+@media (width < 768px) {
+  main header .chapter-menu {position:fixed;inset:0;height:100dvh;background:var(--paper);overscroll-behavior:contain;
+    padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+  .chapter-menu>div {width:100%;padding:0}
+  .chapter-menu button {display:grid;place-items:center;margin-left:auto;width:44px;height:44px}
+  .chapter-menu a {min-height:48px;font-size:clamp(24px,8vw,42px)}
+  #hero {padding-inline:16px}
+  #hero-portrait-target {max-width:min(70vw,450px)}
+  #hero .opening {width:100%;grid-template-columns:minmax(0,1fr)}
+  #hero .opening>div:first-child {margin-top:-18px;min-width:0}
+  #hero .opening>div:first-child>div:last-child {display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:10px}
+  #hero .opening button[data-cursor] {height:48px;width:100%;justify-content:center;font-size:13px}
+  #hero .opening button:not([data-cursor]) {font-size:11px;padding:8px;gap:5px}
+  #hero .opening .flex-wrap {gap:8px}
+  #hero .hero-spec {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;margin-top:22px}
+  #hero .hero-spec>div {padding-left:6px}
+  #hero .hero-spec>div>div {font-size:11px}
+  #hero button[data-cursor=SKIP] {min-height:44px}
+  #hero-portrait-target>div:first-child,.opening button {transform:none!important}
+  #hero>div.pointer-events-none.z-10 {display:none}
+  #who-i-am .chapter-strip button {padding-inline:12px}
+}
+@media (width < 1024px) and (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto!important}
+  main *,main *::before,main *::after {animation:none!important;transition:none!important}
 }

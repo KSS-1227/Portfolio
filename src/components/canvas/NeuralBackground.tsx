@@ -1,5 +1,6 @@
 "use client";
 
+import { media } from "@/lib/media";
 import { useEffect, useRef } from "react";
 
 interface Node {
@@ -63,9 +64,16 @@ export default function NeuralBackground() {
     ];
 
     let nodes: Node[] = [];
-    const count = Math.min(Math.floor((width * height) / 22000), 55);
+    const reduced = matchMedia(media.reduced);
 
     const initNodes = () => {
+      const count = Math.min(Math.floor(width * height / (matchMedia(media.phone).matches ? 44000 : 22000)),55);
+      const dpr = Math.min(window.devicePixelRatio,1.5);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
       nodes = [];
       for (let i = 0; i < count; i++) {
         const radius = Math.random() * 1.5 + 0.8;
@@ -143,9 +151,20 @@ export default function NeuralBackground() {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    animate();
-
+    let visible = false;
+    const sync = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (visible && !reduced.matches) animate();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(canvas.closest("section") || canvas);
+    reduced.addEventListener("change",sync);
     return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change",sync);
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);

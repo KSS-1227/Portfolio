@@ -1,4 +1,5 @@
 "use client";
+import { media } from "@/lib/media";
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
@@ -14,6 +15,7 @@ export default function SmoothScrollProvider({
     let tickerCallback: ((time: number) => void) | null = null;
     let gsapInstance: any = null;
 
+    let cleanup = () => {};
     let disposed = false;
     Promise.all([
       import("gsap"),
@@ -23,12 +25,19 @@ export default function SmoothScrollProvider({
       gsap.registerPlugin(ScrollTrigger);
       gsapInstance = gsap;
 
+      const wheel = matchMedia(media.desktop + " and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+      const sync = () => {
+        if (lenisRef.current) lenisRef.current.options.smoothWheel = wheel.matches;
+        ScrollTrigger.refresh();
+      };
+      wheel.addEventListener("change", sync);
+      cleanup = () => wheel.removeEventListener("change", sync);
       const lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: "vertical",
         gestureOrientation: "vertical",
-        smoothWheel: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+        smoothWheel: wheel.matches,
         anchors: true,
         wheelMultiplier: 1.0,
         touchMultiplier: 1.5,
@@ -47,6 +56,7 @@ export default function SmoothScrollProvider({
     });
 
     return () => {
+      cleanup();
       disposed = true;
       if (gsapInstance && tickerCallback) {
         gsapInstance.ticker.remove(tickerCallback);

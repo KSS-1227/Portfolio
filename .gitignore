@@ -26,3 +26,9 @@ yarn-debug.log*
 yarn-error.log*
 .DS_Store
 Thumbs.db
+/qa/node_modules/
+/qa/**/*.png
+/qa/.lh-profile/
+/qa/*.json
+!/qa/package*.json
+/qa/*.log

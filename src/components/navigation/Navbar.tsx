@@ -1,16 +1,56 @@
 "use client";
+import { media } from "@/lib/media";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { sound } from "@/lib/sound";
 import { Volume2, VolumeX, Menu, X } from "lucide-react";
 
 export default function Navbar() {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
   const [open,setOpen] = useState(false);
   useEffect(() => {
     const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown",close);
     return () => window.removeEventListener("keydown",close);
   }, []);
+  useEffect(() => {
+    if (!open || !menu.current) return;
+    const sheet = menu.current;
+    const opener = trigger.current;
+    const phone = matchMedia(media.phone);
+    const links = sheet.querySelectorAll<HTMLElement>("button,a");
+    const original = document.documentElement.style.overflow;
+    const body = document.body.style.overflow;
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const first = links[0], last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    };
+    const close = () => setOpen(false);
+    phone.addEventListener("change", close);
+    if (phone.matches) {
+      document.documentElement.style.overflow = document.body.style.overflow = "hidden";
+      sheet.setAttribute("role","dialog");
+      sheet.setAttribute("aria-modal","true");
+      document.addEventListener("keydown", trap);
+      links[0].focus();
+    }
+    return () => {
+      phone.removeEventListener("change", close);
+      document.removeEventListener("keydown", trap);
+      if (sheet.hasAttribute("aria-modal")) {
+        document.documentElement.style.overflow = original;
+        document.body.style.overflow = body;
+        opener?.focus({preventScroll:true});
+      }
+    };
+  }, [open]);
+
   const [audioEnabled, setAudioEnabled] = useState<boolean>(true);
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [timeUTC, setTimeUTC] = useState<string>("");
@@ -102,7 +142,7 @@ export default function Navbar() {
               setOpen(!open);
             }}
             className="flex items-center gap-1.5 rounded-full border border-[#E8E6DF]/10 bg-[#1D1D20]/80 px-3 py-1 font-mono text-[11px] text-[#E8E6DF] transition-all hover:border-[#C87D55]/50 hover:text-[#C87D55]"
-            aria-label="Menu" aria-expanded={open}
+            ref={trigger} aria-controls="chapters" aria-label="Menu" aria-expanded={open}
             data-cursor="CMD"
           >
             {open ? <X size={18}/> : <Menu size={18}/>}
@@ -127,8 +167,8 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
-      {open && <div className="chapter-menu" onClick={()=>setOpen(false)}>
-        <div>{navLinks.map((link,i)=><a key={link.href} href={link.href}><small>0{i+1}</small>{link.label} ↗</a>)}</div>
+      {open && <div id="chapters" aria-label="Chapters" ref={menu} className="chapter-menu" onClick={()=>setOpen(false)}>
+        <div><button type="button" aria-label="Close menu" className="md:hidden" onClick={()=>setOpen(false)}><X/></button>{navLinks.map((link,i)=><a key={link.href} href={link.href}><small>0{i+1}</small>{link.label} ↗</a>)}</div>
       </div>}
     </header>
   );

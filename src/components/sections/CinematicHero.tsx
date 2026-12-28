@@ -1,4 +1,5 @@
 "use client";
+import { media } from "@/lib/media";
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
@@ -77,6 +78,13 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
 
   // 1. 3D Morph Particle Emergence -> Simultaneous Scan & Photo Reveal (runs ONCE on mount)
   useEffect(() => {
+    if (matchMedia(media.reduced).matches) {
+      setMorphProgress(1);
+      setScanProgress(1);
+      setIsPhotoVisible(true);
+      setIsIntroComplete(true);
+      return;
+    }
     let isCancelled = false;
     let soundTriggered = false;
 
@@ -140,6 +148,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
   // Scramble decode effect when switching active role pillar
   useEffect(() => {
     const target = ROLE_PILLARS[activeRoleIdx].detail;
+    if (matchMedia(media.reduced).matches) { setScrambledRole(target); return; }
     let frame = 0;
     const totalFrames = 14;
     const interval = setInterval(() => {
@@ -183,7 +192,8 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.matchMedia();
+    ctx.add(media.desktop + ", (prefers-reduced-motion: no-preference)", () => {
       ScrollTrigger.create({
         trigger: heroRef.current,
         start: "top top",
@@ -265,6 +275,9 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
     <section
       id="hero"
       ref={heroRef}
+      onMouseMoveCapture={event => {
+        if (matchMedia(media.phone).matches) event.stopPropagation();
+      }}
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={() => setHeroCursor((prev) => ({ ...prev, active: false }))}
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0F0F10] px-6 pt-24 pb-10 sm:px-12 md:px-16 lg:px-24"
@@ -480,6 +493,7 @@ export default function CinematicHero({ onIntroComplete }: CinematicHeroProps) {
                 alt="Karthik Sherigara"
                 fill
                 className="object-cover object-top"
+                sizes="(max-width: 767px) 70vw, 450px"
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/20 to-transparent" />

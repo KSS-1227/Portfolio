@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-qa",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "lighthouse": "^12.2.1",
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.49.1",
+    "pngjs": "^7.0.0"
+  }
+}

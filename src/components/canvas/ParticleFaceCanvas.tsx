@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { media } from "@/lib/media";
 import * as THREE from "three";
 
 interface ParticleFaceCanvasProps {
@@ -28,7 +29,20 @@ export default function ParticleFaceCanvas({
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
   const [, setIsLoaded] = useState(false);
 
+  const progress = useRef({scrollProgress, morphProgress, scanProgress, onFaceAssembled});
+  progress.current = {scrollProgress, morphProgress, scanProgress, onFaceAssembled};
+  const [phone,setPhone] = useState<boolean | null>(null);
   useEffect(() => {
+    const query = matchMedia(media.phone);
+    const sync = () => setPhone(query.matches);
+    sync();
+    query.addEventListener("change",sync);
+    return () => query.removeEventListener("change",sync);
+  }, []);
+
+  useEffect(() => {
+    if (phone === null) return;
+    const reduced = matchMedia(media.reduced);
     const container = mountRef.current;
     if (!container) return;
 
@@ -49,12 +63,12 @@ export default function ParticleFaceCanvas({
       powerPreference: "high-performance",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
     // 3. Ambient distant background particles (depth universe)
-    const ambientCount = 120;
+    const ambientCount = phone ? 45 : 120;
     const ambientPositions = new Float32Array(ambientCount * 3);
     for (let i = 0; i < ambientCount; i++) {
       const i3 = i * 3;
@@ -125,8 +139,8 @@ export default function ParticleFaceCanvas({
       }
 
       // Match exact object-cover object-top crop of <Image className="object-cover object-top" />
-      const sampleHeight = 180;
-      const sampleWidth = Math.max(100, Math.round(sampleHeight * boxAspect));
+      const sampleHeight = phone ? 110 : 180;
+      const sampleWidth = Math.max(phone ? 1 : 100, Math.round(sampleHeight * boxAspect));
       const offscreen = document.createElement("canvas");
       offscreen.width = sampleWidth;
       offscreen.height = sampleHeight;
@@ -457,9 +471,9 @@ export default function ParticleFaceCanvas({
         vertexShader,
         fragmentShader,
         uniforms: {
-          uMorphProgress: { value: morphProgress },
-          uScrollProgress: { value: scrollProgress },
-          uScanProgress: { value: scanProgress },
+          uMorphProgress: { value: progress.current.morphProgress },
+          uScrollProgress: { value: progress.current.scrollProgress },
+          uScanProgress: { value: progress.current.scanProgress },
           uTime: { value: 0 },
           uMouse: { value: new THREE.Vector2(0, 0) },
         },
@@ -490,7 +504,7 @@ export default function ParticleFaceCanvas({
       scene.add(points);
       meshRef.current = points;
       setIsLoaded(true);
-      if (onFaceAssembled) onFaceAssembled();
+      progress.current.onFaceAssembled?.();
     };
 
     // 7. Mouse interaction
@@ -502,7 +516,7 @@ export default function ParticleFaceCanvas({
       mouseRef.current.targetY = y;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    if (!phone) window.addEventListener("mousemove", handleMouseMove);
 
     // 8. Resize handler
     const handleResize = () => {
@@ -521,21 +535,18 @@ export default function ParticleFaceCanvas({
     if (portrait) layoutObserver.observe(portrait);
 
     // 9. Animation loop (pauses when hero is off-screen to prevent scroll lag)
-    let isVisible = true;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.01 }
-    );
-    observer.observe(container);
-
+    let visible = false;
+    let tapped = -Infinity;
+    const onTap = (event: PointerEvent) => {
+      if (event.pointerType === "touch") tapped = performance.now();
+    };
+    portrait?.addEventListener("pointerup",onTap);
     let animationId: number;
     const clock = new THREE.Clock();
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);
-      if (!isVisible) return;
+
 
       const elapsedTime = clock.getElapsedTime();
 
@@ -543,6 +554,9 @@ export default function ParticleFaceCanvas({
       mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.05;
 
       if (materialRef.current) {
+        const age = (performance.now() - tapped) / 950;
+        const pulse = age < 1 ? 0.38 * Math.sin(Math.PI * Math.sqrt(age)) : 0;
+        materialRef.current.uniforms.uScrollProgress.value = Math.max(progress.current.scrollProgress,pulse);
         materialRef.current.uniforms.uTime.value = elapsedTime;
         materialRef.current.uniforms.uMouse.value.set(
           mouseRef.current.x,
@@ -558,9 +572,25 @@ export default function ParticleFaceCanvas({
       renderer.render(scene, camera);
     };
 
-    animate();
+    const sync = () => {
+      cancelAnimationFrame(animationId);
+      if (visible && !reduced.matches) animate();
+      else renderer.clear();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(container);
+    reduced.addEventListener("change",sync);
 
     return () => {
+      reduced.removeEventListener("change",sync);
+      portrait?.removeEventListener("pointerup",onTap);
+      meshRef.current?.geometry.dispose();
+      materialRef.current?.dispose();
+      ambientMesh.geometry.dispose();
+      ambientMesh.material.dispose();
       cancelAnimationFrame(animationId);
       observer.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
@@ -571,7 +601,7 @@ export default function ParticleFaceCanvas({
       }
       renderer.dispose();
     };
-  }, []);
+  }, [phone, isInteractive]);
 
   // Update uniforms dynamically from props
   useEffect(() => {
